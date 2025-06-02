@@ -60,7 +60,6 @@ Challenges encountered and how they were solved
 Future recommendations
 
 
-
 Client: Dr. Rina Wehbe – rina.wehbe@dal.ca
 
 **Support**
