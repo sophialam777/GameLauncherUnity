@@ -68,9 +68,8 @@ public class GameLauncherController : MonoBehaviour
     {
         Debug.Log("Button clicked! Game: " + game.gameName); // Add this line
         currentSelectedGame = game;
-        currentSelectedGame = game;
         gameTitleText.text = game.gameName;
-        developerText.text = "By " + game.developer;
+        developerText.text = game.developer;
         descriptionText.text = game.description;
         
         
