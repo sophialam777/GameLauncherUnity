@@ -16,12 +16,18 @@ public class GameLauncherController : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public Button playButton;
 
+    [Header("Selection Colors")]
+    public Color selectedColor = new Color32(76, 175, 80, 255);  // Green
+    public Color defaultColor = new Color32(211, 211, 211, 255);  // Light Gray
+
     [Header("Game Data")]
     public GameData[] allGames;
 
     private GameData currentSelectedGame;
     private bool isDetailsOpen = false;
     private float detailsPanelWidth = 580f;
+    private Button currentlySelectedButton = null;
+
 
     private void Start()
     {
@@ -41,7 +47,12 @@ public class GameLauncherController : MonoBehaviour
         Image iconImage = newIcon.GetComponent<Image>();
         TextMeshProUGUI iconText = newIcon.GetComponentInChildren<TextMeshProUGUI>();
         
-        if (iconImage != null) iconImage.sprite = game.thumbnail;
+        if (iconImage != null) 
+        {
+            iconImage.sprite = game.thumbnail;
+            iconImage.color = defaultColor;
+        }
+
         if (iconText != null) iconText.text = game.gameName;
         
         // Get the Button component
@@ -54,19 +65,31 @@ public class GameLauncherController : MonoBehaviour
             // Add new listener with the current game data
             btn.onClick.AddListener(() => {
                 Debug.Log($"Clicked: {game.gameName}"); // Verify click
+                HighlightSelectedButton(btn);
                 ShowGameDetails(game);
             });
         }
         else
         {
-            Debug.LogError("Button component missing on instantiated icon!");
+            Debug.LogError("Button missing!");
         }
     }
 }
 
+    void HighlightSelectedButton(Button clickedButton)
+    {
+        // Reset previous
+        if (currentlySelectedButton != null)
+            currentlySelectedButton.GetComponent<Image>().color = defaultColor;
+
+        // Highlight current
+        clickedButton.GetComponent<Image>().color = selectedColor;
+        currentlySelectedButton = clickedButton;
+    }
+
     void ShowGameDetails(GameData game)
     {
-        Debug.Log("Button clicked! Game: " + game.gameName); // Add this line
+        Debug.Log("Button clicked! Game: " + game.gameName); 
         currentSelectedGame = game;
         gameTitleText.text = game.gameName;
         developerText.text = game.developer;
