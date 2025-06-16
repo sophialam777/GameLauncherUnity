@@ -1,0 +1,32 @@
+{
+    "games": [
+        {
+            "id": "1",
+            "gameName": "Farty Bird",
+            "gameDescription" : "Welcome to Farty Bird, Get ready to embark on a gas-powered adventure as you guide our gassy avian friend through a series of challenging obstacles. But be warned, every flap comes with some action, so get ready for some comedic chaos! 1. Timing is key! Tap the screen to make Farty Bird flap its wings and maneuver through the obstacles. But remember, every flap comes with a fart, so strategize your moves wisely! 2. Practice makes perfect! Don't get discouraged if you fail at first. Keep practicing to master the art of flapping and farting your way to victory. Watch out for obstacles! Stay focused and navigate through them to keep Farty Bird flying high.",
+            "gameIcon" : "Icons/fartybird", 
+            "filepath" : "C:/games/fartybird", 
+            "keyboardRequired" : "True",
+            "joystickRequired" : "False"
+
+        },
+        {
+            "id": "2",
+            "gameName": "Social anxiety Simulator",
+            "gameDescription" : "You will role play as a social anxiety student. Your best social skills are awkward laughing and agreeing. Now you're having small with your professor, make sure that you’ll need to laugh or agree at the most appropriate time and don't make the professor angry.",
+            "gameIcon" : "Icons/socialAnxiety", 
+            "filepath" : "C:/games/SocialAnxietySimulator/", 
+            "keyboardRequired" : "True",
+            "joystickRequired" : "False"
+        },
+        {
+            "id": "3",
+            "gameName": "",
+            "gameDescription" : "",
+            "gameIcon" : "", 
+            "filepath" : "", 
+            "keyboardRequired" : "",
+            "joystickRequired" : ""
+        }
+    ]
+}
