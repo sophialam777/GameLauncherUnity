@@ -12,25 +12,34 @@ public class GameGridUI : MonoBehaviour
 
     private GameButtonUI selectedButton;
 
-        void Start()
+    void Start()
     {
+        
         GameManager.OnGamesLoaded += PopulateButtons;
         playButton.interactable = false;
+        playButton.gameObject.SetActive(false);
 
         playButton.onClick.AddListener(() =>
         {
             if (selectedButton != null)
                 selectedButton.LaunchGame();
         });
+        if (GameManager.Instance != null && GameManager.Instance.gamesList.Count > 0)
+        {
+            Debug.Log("Games already loaded — calling PopulateButtons directly");
+            PopulateButtons(GameManager.Instance.gamesList);
+        }
     }
 
     void PopulateButtons(List<GameEntry> games)
     {
+        Debug.Log($"PopulateButtons called with {games.Count} games");
         foreach (GameEntry entry in games)
         {
-        GameObject go = Instantiate(gameButtonPrefab, gridParent);
-        GameButtonUI ui = go.GetComponent<GameButtonUI>();
-        ui.Setup(entry, this);
+            GameObject go = Instantiate(gameButtonPrefab, gridParent);
+            GameButtonUI ui = go.GetComponent<GameButtonUI>();
+            ui.Setup(entry, this);
+            Debug.Log($"Spawned {gridParent.childCount} game buttons");
         }
     }
 
@@ -38,7 +47,8 @@ public class GameGridUI : MonoBehaviour
     public void OnGameSelected(GameButtonUI button)
     {
         selectedButton = button;
-        sidebarUI.Display(button.Game);  // Show thumbnail + description
+        sidebarUI.Display(button.Game);
+        playButton.gameObject.SetActive(true);
         playButton.interactable = true;
     }
 }
