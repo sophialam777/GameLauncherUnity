@@ -1,0 +1,23 @@
+{
+  "games": [
+    {
+      "id": "1",
+      "gameName": "Farty Bird",
+      "gameDescription": "Funny flappy bird clone.",
+      "gameIcon": "Icons/fartybird",
+      "filepath": "C:/Games/fartybird/FartyBird.exe",
+      "keyboardRequired": true,
+      "joystickRequired": false
+    },
+    {
+      "id": "2",
+      "gameName": "Social Anxiety",
+      "gameDescription": "Awkwardly survive small talk.",
+      "gameIcon": "Icons/socialanxiety",
+      "filepath": "C:/Games/SocialAnxiety/GameJam-Jan27-2024.exe",
+      "keyboardRequired": true,
+      "joystickRequired": false
+    }
+  ]
+}
+
