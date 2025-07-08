@@ -35,18 +35,21 @@ public class GameLauncherController : MonoBehaviour
 
 
     private IEnumerator Start()
-{
-    yield return new WaitForSeconds(0.1f); // Let GameManager finish Start()
-    
-    Debug.Log("GameLauncherController Start() running");
-
-    if (GameManager.Instance != null)
     {
-        allGames = GameManager.Instance.gamesList;
-        Debug.Log($"Fetched {allGames.Count} games from GameManager.");
-        PopulateGameGrid();
+        // Ensure details panel is hidden initially
+        detailsPanel.gameObject.SetActive(false);
+        isDetailsOpen = false;
+        yield return new WaitForSeconds(0.1f); // Let GameManager finish Start()
+        
+        Debug.Log("GameLauncherController Start() running");
+
+        if (GameManager.Instance != null)
+        {
+            allGames = GameManager.Instance.gamesList;
+            Debug.Log($"Fetched {allGames.Count} games from GameManager.");
+            PopulateGameGrid();
+        }
     }
-}
 
 
 
@@ -134,14 +137,13 @@ public class GameLauncherController : MonoBehaviour
         playButton.onClick.RemoveAllListeners();
         playButton.onClick.AddListener(() => GameManager.Instance.LaunchGame(game));
 
-        if (!isDetailsOpen)
+         if (!isDetailsOpen)
         {
             detailsPanel.gameObject.SetActive(true);
-            detailsPanel.DOSizeDelta(
-                new Vector2(detailsPanelWidth, detailsPanel.sizeDelta.y),
-                0.3f).SetEase(Ease.OutBack);
-            isDetailsOpen = true;
+            detailsPanel.localScale = Vector3.zero; // Start hidden
+            detailsPanel.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
         }
+        isDetailsOpen = true;
     }
 
 }
