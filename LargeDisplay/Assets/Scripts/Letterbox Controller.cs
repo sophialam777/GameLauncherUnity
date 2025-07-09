@@ -8,6 +8,9 @@ public class LetterboxController : MonoBehaviour
 
     public float targetAspectRatio = 16f / 9f;
 
+    private float lastWidth = 0f;
+    private float lastHeight = 0f;
+
     void Start()
     {
         UpdateLetterbox();
@@ -15,29 +18,53 @@ public class LetterboxController : MonoBehaviour
 
     void Update()
     {
-        UpdateLetterbox(); // constantly check if window size changes
+        if (Screen.width != lastWidth || Screen.height != lastHeight)
+        {
+            UpdateLetterbox();
+            lastWidth = Screen.width;
+            lastHeight = Screen.height;
+        }
     }
 
     void UpdateLetterbox()
     {
-        float currentAspect = (float)Screen.width / Screen.height;
-        float scaleFactor = currentAspect / targetAspectRatio;
-
-        if (scaleFactor >= 1f)
+        if (leftBar == null || rightBar == null || gameContainer == null)
         {
-            // Too wide: show bars on the sides
-            float totalWidth = gameContainer.rect.height * targetAspectRatio;
-            float sideWidth = (Screen.width - totalWidth) / 2f;
+            Debug.LogWarning("LetterboxController: Missing references.");
+            return;
+        }
 
-            leftBar.sizeDelta = new Vector2(sideWidth, leftBar.sizeDelta.y);
-            rightBar.sizeDelta = new Vector2(sideWidth, rightBar.sizeDelta.y);
+        float currentAspect = (float)Screen.width / Screen.height;
+
+        if (currentAspect > targetAspectRatio)
+        {
+            // Show side bars
+            float desiredWidth = Screen.height * targetAspectRatio;
+            float totalPadding = Screen.width - desiredWidth;
+            float sidePadding = totalPadding / 2f;
+
+            // Use layout element or min width to influence the layout system
+            SetBarWidth(leftBar, sidePadding);
+            SetBarWidth(rightBar, sidePadding);
         }
         else
         {
-            // Too tall: hide side bars (could also handle top/bottom bars if needed)
-            leftBar.sizeDelta = new Vector2(0, leftBar.sizeDelta.y);
-            rightBar.sizeDelta = new Vector2(0, rightBar.sizeDelta.y);
+            // Hide side bars
+            SetBarWidth(leftBar, 0);
+            SetBarWidth(rightBar, 0);
         }
     }
-}
 
+    void SetBarWidth(RectTransform bar, float width)
+    {
+        // Instead of changing sizeDelta (which layout groups ignore), change min width via LayoutElement
+        UnityEngine.UI.LayoutElement layout = bar.GetComponent<UnityEngine.UI.LayoutElement>();
+        if (layout == null)
+        {
+            layout = bar.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+        }
+
+        layout.minWidth = width;
+        layout.preferredWidth = width;
+    }
+}
