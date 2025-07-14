@@ -137,6 +137,20 @@ public class GameLauncherController : MonoBehaviour
 
     void ShowGameDetails(GameEntry game)
     {
+        // Check if we're clicking the same game that's already showing
+        if (isDetailsOpen && currentSelectedGame == game)
+        {
+            // Close the panel
+            detailsPanel.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack)
+                .OnComplete(() => {
+                    detailsPanel.gameObject.SetActive(false);
+                    isDetailsOpen = false;
+                    isTimerActive = true; // Resume inactivity timer when closing
+                    Debug.Log("Inactivity timer RESUMED.");
+                });
+            return;
+        }
+
         Debug.Log("Button clicked! Game: " + game.gameName);
 
         isTimerActive = false;
@@ -152,7 +166,6 @@ public class GameLauncherController : MonoBehaviour
         playButton.onClick.RemoveAllListeners();
         playButton.onClick.AddListener(() =>
         {
-            // The timer is already paused, so it will remain paused when a game launches.
             GameManager.Instance.LaunchGame(game);
         });
 
@@ -160,8 +173,9 @@ public class GameLauncherController : MonoBehaviour
         {
             detailsPanel.gameObject.SetActive(true);
             detailsPanel.localScale = Vector3.zero;
-            detailsPanel.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
         }
+        
+        detailsPanel.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
         isDetailsOpen = true;
     }
 
