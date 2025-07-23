@@ -144,8 +144,6 @@ public class GameLauncherController : MonoBehaviour
                 .OnComplete(() => {
                     detailsPanel.gameObject.SetActive(false);
                     isDetailsOpen = false;
-                    isTimerActive = true; // Resume inactivity timer when closing
-                    Debug.Log("Inactivity timer RESUMED.");
                 });
             return;
         }
