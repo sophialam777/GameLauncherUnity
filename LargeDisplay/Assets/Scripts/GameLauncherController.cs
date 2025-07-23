@@ -23,7 +23,6 @@ public class GameLauncherController : MonoBehaviour
     public Color selectedColor = new Color32(76, 175, 80, 255);  // Green
     public Color defaultColor = new Color32(211, 211, 211, 255);  // Light Gray
 
-    // --- NEW: INACTIVITY POPUP ---
     [Header("Inactivity Popup")]
     public GameObject inactivityPopup; 
     public Button dismissPopupButton; 
@@ -131,8 +130,8 @@ public class GameLauncherController : MonoBehaviour
     {
         if (currentlySelectedButton != null)
             currentlySelectedButton.GetComponent<Image>().color = defaultColor;
-        clickedButton.GetComponent<Image>().color = selectedColor;
-        currentlySelectedButton = clickedButton;
+            clickedButton.GetComponent<Image>().color = selectedColor;
+            currentlySelectedButton = clickedButton;
     }
 
     void ShowGameDetails(GameEntry game)
@@ -153,7 +152,7 @@ public class GameLauncherController : MonoBehaviour
 
         Debug.Log("Button clicked! Game: " + game.gameName);
 
-        isTimerActive = false;
+        isTimerActive = true;
         Debug.Log("Inactivity timer PAUSED.");
 
         currentSelectedGame = game;
